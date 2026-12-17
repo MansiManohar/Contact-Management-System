@@ -1,0 +1,12 @@
+# Local MySQL runtime data & keys
+.mysql_data/
+
+# macOS archive metadata
+__MACOSX/
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

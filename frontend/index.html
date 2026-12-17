@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Management System | ADBMS Enterprise</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Top Navbar -->
+    <header class="app-header">
+        <div class="header-container">
+            <div class="brand">
+                <div class="brand-icon">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <h1>Contact<span>Hub</span></h1>
+                    <span class="badge-dbms">MySQL 8.4 ADBMS</span>
+                </div>
+            </div>
+
+            <div class="header-search">
+                <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="globalSearch" placeholder="Search by name, organization, job title, email, phone...">
+                <button id="clearSearch" class="btn-icon" title="Clear search" style="display:none;">&times;</button>
+            </div>
+
+            <div class="header-actions">
+                <button id="btnExportSql" class="btn btn-secondary">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="16 18 22 12 16 6"></polyline>
+                        <polyline points="8 6 2 12 8 18"></polyline>
+                    </svg>
+                    <span>Export SQL</span>
+                </button>
+                <button id="btnOpenAddModal" class="btn btn-primary">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    <span>New Contact</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="app-main">
+        <!-- Metric Statistics Cards -->
+        <section class="metrics-grid">
+            <div class="metric-card" onclick="filterByTab('contacts')">
+                <div class="metric-info">
+                    <span class="metric-label">Total Contacts</span>
+                    <h2 id="statTotalContacts">0</h2>
+                    <span class="metric-sub"><span id="statActivePhones">0</span> with verified phones</span>
+                </div>
+                <div class="metric-icon bg-blue">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="metric-card" onclick="filterByTab('organizations')">
+                <div class="metric-info">
+                    <span class="metric-label">Organizations</span>
+                    <h2 id="statTotalOrgs">0</h2>
+                    <span class="metric-sub">Across 7 distinct industries</span>
+                </div>
+                <div class="metric-icon bg-purple">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="metric-card" onclick="filterByTab('groups')">
+                <div class="metric-info">
+                    <span class="metric-label">Contact Groups</span>
+                    <h2 id="statTotalGroups">0</h2>
+                    <span class="metric-sub">Categories & Segments</span>
+                </div>
+                <div class="metric-icon bg-emerald">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                        <polyline points="2 17 12 22 22 17"></polyline>
+                        <polyline points="2 12 12 17 22 12"></polyline>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="metric-card" onclick="filterByTab('analytics')">
+                <div class="metric-info">
+                    <span class="metric-label">Total Interactions</span>
+                    <h2 id="statTotalInteractions">0</h2>
+                    <span class="metric-sub">Calls, Meetings & Emails</span>
+                </div>
+                <div class="metric-icon bg-amber">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation Tabs -->
+        <nav class="app-nav">
+            <button class="nav-tab active" data-tab="contacts">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                </svg>
+                <span>Directory</span>
+            </button>
+            <button class="nav-tab" data-tab="organizations">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                </svg>
+                <span>Organizations</span>
+            </button>
+            <button class="nav-tab" data-tab="groups">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <span>Groups & Tags</span>
+            </button>
+            <button class="nav-tab" data-tab="analytics">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="20" x2="18" y2="10"></line>
+                    <line x1="12" y1="20" x2="12" y2="4"></line>
+                    <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+                <span>Analytics & Insights</span>
+            </button>
+            <button class="nav-tab" data-tab="schema">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                    <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                    <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                    <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                </svg>
+                <span>ADBMS SQL Schema</span>
+            </button>
+        </nav>
+
+        <!-- Tab 1: Contacts Directory -->
+        <section id="tab-contacts" class="tab-pane active">
+            <!-- Filter Bar -->
+            <div class="filter-bar">
+                <div class="filter-group">
+                    <label for="filterOrg">Company:</label>
+                    <select id="filterOrg">
+                        <option value="ALL">All Organizations</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="filterGroup">Group:</label>
+                    <select id="filterGroup">
+                        <option value="ALL">All Groups</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="filterGender">Gender:</label>
+                    <select id="filterGender">
+                        <option value="ALL">All Genders</option>
+                        <option value="M">Male (M)</option>
+                        <option value="F">Female (F)</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="filterCity">City:</label>
+                    <select id="filterCity">
+                        <option value="ALL">All Cities</option>
+                    </select>
+                </div>
+
+                <div class="view-switch">
+                    <button id="viewGridBtn" class="btn-icon active" title="Card Grid View">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="14" width="7" height="7"></rect>
+                            <rect x="3" y="14" width="7" height="7"></rect>
+                        </svg>
+                    </button>
+                    <button id="viewTableBtn" class="btn-icon" title="Data Table View">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="8" y1="6" x2="21" y2="6"></line>
+                            <line x1="8" y1="12" x2="21" y2="12"></line>
+                            <line x1="8" y1="18" x2="21" y2="18"></line>
+                            <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                            <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                            <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                        </svg>
+                    </button>
+                    <button id="btnResetData" class="btn-outline-sm" title="Restore original 25 benchmark contacts">Reset DB</button>
+                </div>
+            </div>
+
+            <!-- Contacts Results Summary -->
+            <div class="results-header">
+                <span id="resultsCount">Showing 25 contacts</span>
+            </div>
+
+            <!-- Card Grid View Container -->
+            <div id="contactsGrid" class="contacts-grid"></div>
+
+            <!-- Table View Container -->
+            <div id="contactsTableWrapper" class="table-container" style="display:none;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Contact</th>
+                            <th>Job Title</th>
+                            <th>Organization</th>
+                            <th>Primary Phone</th>
+                            <th>Primary Email</th>
+                            <th>Location</th>
+                            <th>Groups</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="contactsTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Tab 2: Organizations -->
+        <section id="tab-organizations" class="tab-pane">
+            <div class="section-header">
+                <div>
+                    <h2>Corporate Organizations</h2>
+                    <p>Entities affiliated with executive, engineering, medical, and partner contacts.</p>
+                </div>
+            </div>
+            <div id="organizationsGrid" class="organizations-grid"></div>
+        </section>
+
+        <!-- Tab 3: Groups & Tags -->
+        <section id="tab-groups" class="tab-pane">
+            <div class="section-header">
+                <div>
+                    <h2>Contact Categories & Groups</h2>
+                    <p>Relational many-to-many classifications from <code>contact_group_members</code> bridge table.</p>
+                </div>
+            </div>
+            <div id="groupsGrid" class="groups-grid"></div>
+        </section>
+
+        <!-- Tab 4: Analytics & Insights -->
+        <section id="tab-analytics" class="tab-pane">
+            <div class="section-header">
+                <div>
+                    <h2>Analytics & Distribution</h2>
+                    <p>Real-time statistical breakdowns calculated from database entities.</p>
+                </div>
+            </div>
+            <div class="analytics-grid">
+                <div class="analytics-card">
+                    <h3>Industry Breakdown</h3>
+                    <div id="chartIndustry" class="bar-chart-container"></div>
+                </div>
+
+                <div class="analytics-card">
+                    <h3>Interactions by Type</h3>
+                    <div id="chartInteractions" class="bar-chart-container"></div>
+                </div>
+
+                <div class="analytics-card">
+                    <h3>Geographic Distribution (Cities)</h3>
+                    <div id="chartCities" class="bar-chart-container"></div>
+                </div>
+
+                <div class="analytics-card">
+                    <h3>Gender Representation</h3>
+                    <div id="chartGender" class="donut-chart-container"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 5: ADBMS Schema & SQL -->
+        <section id="tab-schema" class="tab-pane">
+            <div class="section-header">
+                <div>
+                    <h2>Relational Database Architecture</h2>
+                    <p>Normalized to Third Normal Form (3NF) across 9 relational tables.</p>
+                </div>
+            </div>
+            <div class="schema-layout">
+                <div class="schema-cards">
+                    <div class="schema-item">
+                        <h4>1. organizations</h4>
+                        <span class="sql-badge">Primary Entity</span>
+                        <p>Stores corporate affiliations, city, state, country.</p>
+                        <code>PK: organization_id</code>
+                    </div>
+                    <div class="schema-item">
+                        <h4>2. contacts</h4>
+                        <span class="sql-badge">Core Entity</span>
+                        <p>Personal and professional attributes, birth date, gender.</p>
+                        <code>PK: contact_id | FK: organization_id</code>
+                    </div>
+                    <div class="schema-item">
+                        <h4>3. phones</h4>
+                        <span class="sql-badge">1:N Weak Entity</span>
+                        <p>Multivalued phone resolution with type & primary flag.</p>
+                        <code>PK: phone_id | FK: contact_id (CASCADE)</code>
+                    </div>
+                    <div class="schema-item">
+                        <h4>4. emails</h4>
+                        <span class="sql-badge">1:N Weak Entity</span>
+                        <p>Resolves multiple emails (Personal, Work, Other).</p>
+                        <code>PK: email_id | FK: contact_id (CASCADE)</code>
+                    </div>
+                    <div class="schema-item">
+                        <h4>5. addresses</h4>
+                        <span class="sql-badge">1:N Weak Entity</span>
+                        <p>Physical, mailing, billing, and work addresses.</p>
+                        <code>PK: address_id | FK: contact_id (CASCADE)</code>
+                    </div>
+                    <div class="schema-item">
+                        <h4>6. contact_groups</h4>
+                        <span class="sql-badge">Classification</span>
+                        <p>Organizational taxonomy (VIP, Partners, Colleagues).</p>
+                        <code>PK: group_id</code>
+                    </div>
+                    <div class="schema-item">
+                        <h4>7. contact_group_members</h4>
+                        <span class="sql-badge">M:N Bridge Table</span>
+                        <p>Resolves composite many-to-many relationship.</p>
+                        <code>Composite PK: (contact_id, group_id)</code>
+                    </div>
+                    <div class="schema-item">
+                        <h4>8. notes</h4>
+                        <span class="sql-badge">1:N Notes</span>
+                        <p>Timestamped remarks and dossier notes.</p>
+                        <code>PK: note_id | FK: contact_id (CASCADE)</code>
+                    </div>
+                    <div class="schema-item">
+                        <h4>9. interactions</h4>
+                        <span class="sql-badge">1:N Activity Log</span>
+                        <p>Communication history (Call, Email, Meeting, Video).</p>
+                        <code>PK: interaction_id | FK: contact_id (CASCADE)</code>
+                    </div>
+                </div>
+
+                <div class="sql-code-box">
+                    <div class="code-box-header">
+                        <span>Sample ADBMS Query (Script 10: v_contact_directory)</span>
+                        <button id="copySqlSample" class="btn-outline-sm">Copy Query</button>
+                    </div>
+                    <pre><code class="language-sql">CREATE VIEW v_contact_directory AS
+SELECT 
+    c.contact_id,
+    CONCAT(c.first_name, ' ', c.last_name) AS full_name,
+    c.job_title,
+    COALESCE(o.organization_name, 'Independent') AS organization_name,
+    p.phone_number AS primary_phone,
+    e.email_address AS primary_email,
+    a.city,
+    a.state
+FROM contacts c
+LEFT JOIN organizations o ON c.organization_id = o.organization_id
+LEFT JOIN phones p ON c.contact_id = p.contact_id AND p.is_primary = TRUE
+LEFT JOIN emails e ON c.contact_id = e.contact_id AND e.is_primary = TRUE
+LEFT JOIN addresses a ON c.contact_id = a.contact_id AND a.address_type IN ('Home', 'Work');</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal: Contact Dossier / Details -->
+    <div id="dossierModal" class="modal-backdrop">
+        <div class="modal modal-lg">
+            <div class="modal-header">
+                <div class="dossier-title-group">
+                    <div id="dossierAvatar" class="avatar-lg">--</div>
+                    <div>
+                        <h2 id="dossierName">Contact Name</h2>
+                        <span id="dossierJobTitle" class="text-muted">Job Title</span>
+                        <span id="dossierOrgBadge" class="badge-org">Company</span>
+                    </div>
+                </div>
+                <button class="modal-close" onclick="closeModal('dossierModal')">&times;</button>
+            </div>
+
+            <div class="modal-body dossier-body">
+                <!-- Personal Info -->
+                <div class="dossier-section">
+                    <h3>Personal & Professional Information</h3>
+                    <div class="dossier-grid">
+                        <div>
+                            <span class="dossier-label">Date of Birth</span>
+                            <span id="dossierDob" class="dossier-val">--</span>
+                        </div>
+                        <div>
+                            <span class="dossier-label">Gender</span>
+                            <span id="dossierGender" class="dossier-val">--</span>
+                        </div>
+                        <div>
+                            <span class="dossier-label">Organization</span>
+                            <span id="dossierOrg" class="dossier-val">--</span>
+                        </div>
+                        <div>
+                            <span class="dossier-label">Groups / Circles</span>
+                            <div id="dossierGroups" class="chips-list">--</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Channels -->
+                <div class="dossier-section">
+                    <h3>Contact Channels</h3>
+                    <div class="channels-grid">
+                        <div>
+                            <span class="dossier-label">Phone Numbers</span>
+                            <div id="dossierPhones" class="channel-list"></div>
+                        </div>
+                        <div>
+                            <span class="dossier-label">Email Addresses</span>
+                            <div id="dossierEmails" class="channel-list"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Addresses -->
+                <div class="dossier-section">
+                    <h3>Addresses</h3>
+                    <div id="dossierAddresses" class="channel-list"></div>
+                </div>
+
+                <!-- Interactions & Activity -->
+                <div class="dossier-section">
+                    <div class="section-title-action">
+                        <h3>Interactions History</h3>
+                        <button id="btnLogInteraction" class="btn-sm btn-primary">+ Log Activity</button>
+                    </div>
+                    <div id="dossierInteractions" class="timeline-list"></div>
+                </div>
+
+                <!-- Notes & Remarks -->
+                <div class="dossier-section">
+                    <div class="section-title-action">
+                        <h3>Internal Notes & Dossier Remarks</h3>
+                        <button id="btnAddNote" class="btn-sm btn-secondary">+ Add Note</button>
+                    </div>
+                    <div id="dossierNotes" class="notes-list"></div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button id="btnEditContactFromDossier" class="btn btn-secondary">Edit Contact</button>
+                <button class="btn btn-outline" onclick="closeModal('dossierModal')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Add / Edit Contact -->
+    <div id="contactFormModal" class="modal-backdrop">
+        <div class="modal modal-md">
+            <div class="modal-header">
+                <h2 id="contactFormTitle">Create New Contact</h2>
+                <button class="modal-close" onclick="closeModal('contactFormModal')">&times;</button>
+            </div>
+            <form id="contactForm">
+                <input type="hidden" id="formContactId">
+                <div class="modal-body form-body">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="formFirstName">First Name *</label>
+                            <input type="text" id="formFirstName" required placeholder="e.g. Eleanor">
+                        </div>
+                        <div class="form-group">
+                            <label for="formLastName">Last Name *</label>
+                            <input type="text" id="formLastName" required placeholder="e.g. Vance">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="formJobTitle">Job Title</label>
+                            <input type="text" id="formJobTitle" placeholder="e.g. VP of Product">
+                        </div>
+                        <div class="form-group">
+                            <label for="formOrg">Organization</label>
+                            <select id="formOrg">
+                                <option value="">Independent / None</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="formDob">Date of Birth</label>
+                            <input type="date" id="formDob">
+                        </div>
+                        <div class="form-group">
+                            <label for="formGender">Gender</label>
+                            <select id="formGender">
+                                <option value="Other">Other</option>
+                                <option value="M">Male (M)</option>
+                                <option value="F">Female (F)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="formPhone">Primary Phone Number</label>
+                        <input type="tel" id="formPhone" placeholder="+1-415-555-0199">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="formEmail">Primary Email Address</label>
+                        <input type="email" id="formEmail" placeholder="eleanor.vance@company.com">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="formCity">City</label>
+                            <input type="text" id="formCity" placeholder="San Francisco">
+                        </div>
+                        <div class="form-group">
+                            <label for="formState">State</label>
+                            <input type="text" id="formState" placeholder="California">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Assign Groups</label>
+                        <div id="formGroupCheckboxes" class="checkbox-grid"></div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" onclick="closeModal('contactFormModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="btnSaveContact">Save Contact</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Log Interaction -->
+    <div id="interactionModal" class="modal-backdrop">
+        <div class="modal modal-sm">
+            <div class="modal-header">
+                <h2>Log Communication Activity</h2>
+                <button class="modal-close" onclick="closeModal('interactionModal')">&times;</button>
+            </div>
+            <form id="interactionForm">
+                <input type="hidden" id="interactionContactId">
+                <div class="modal-body form-body">
+                    <div class="form-group">
+                        <label for="interactionType">Activity Type</label>
+                        <select id="interactionType" required>
+                            <option value="Call">Phone Call</option>
+                            <option value="Email">Email Communication</option>
+                            <option value="Meeting">In-Person Meeting</option>
+                            <option value="Video Conference">Video Conference</option>
+                            <option value="Message">Direct Message</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="interactionDate">Date & Time</label>
+                        <input type="datetime-local" id="interactionDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="interactionDesc">Summary & Notes</label>
+                        <textarea id="interactionDesc" rows="3" required placeholder="Discussed project deliverables, agreed on timeline..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" onclick="closeModal('interactionModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Log Activity</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Add Note -->
+    <div id="noteModal" class="modal-backdrop">
+        <div class="modal modal-sm">
+            <div class="modal-header">
+                <h2>Add Dossier Note</h2>
+                <button class="modal-close" onclick="closeModal('noteModal')">&times;</button>
+            </div>
+            <form id="noteForm">
+                <input type="hidden" id="noteContactId">
+                <div class="modal-body form-body">
+                    <div class="form-group">
+                        <label for="noteText">Note Remark</label>
+                        <textarea id="noteText" rows="4" required placeholder="Enter confidential notes or preferences..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" onclick="closeModal('noteModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Note</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: SQL Export -->
+    <div id="sqlModal" class="modal-backdrop">
+        <div class="modal modal-lg">
+            <div class="modal-header">
+                <h2>Export Current Database to MySQL</h2>
+                <button class="modal-close" onclick="closeModal('sqlModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="text-muted" style="margin-bottom: 12px;">
+                    This generates real MySQL <code>INSERT</code> statements for all current contacts, phones, emails, and interactions in your browser.
+                </p>
+                <div class="sql-code-box">
+                    <textarea id="sqlExportContent" readonly rows="16" style="width:100%; font-family:'JetBrains Mono', monospace; font-size:13px; background:#0f172a; color:#38bdf8; padding:12px; border-radius:8px; border:1px solid #334155;"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="btnCopySqlExport" class="btn btn-primary">Copy SQL to Clipboard</button>
+                <button class="btn btn-outline" onclick="closeModal('sqlModal')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
